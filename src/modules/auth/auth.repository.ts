@@ -11,7 +11,7 @@ export function findByUsername(username: string) {
 export async function createUser(data: {
     name: string
     username: string
-    password: string
+    passwordHash: string
 }) {
     try {
         return await prisma.user.create({

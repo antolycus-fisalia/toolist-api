@@ -1,4 +1,4 @@
-import { getConnInfo } from 'hono/bun'
+import { getConnInfo } from '@hono/bun'
 import { createMiddleware } from 'hono/factory'
 import { errorResponse } from '../lib/response'
 

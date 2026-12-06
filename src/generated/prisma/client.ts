@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model TaskList
+ * 
+ */
+export type TaskList = Prisma.TaskListModel
+/**
+ * Model Task
+ * 
+ */
+export type Task = Prisma.TaskModel

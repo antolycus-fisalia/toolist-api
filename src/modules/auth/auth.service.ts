@@ -13,7 +13,7 @@ export async function register(input: RegisterInput) {
     const user = await repository.createUser({
         name: input.name,
         username,
-        password: passwordHash,
+        passwordHash,
     })
 
     if (!user) {
@@ -41,7 +41,7 @@ export async function login(input: LoginInput) {
 
     const isValid = await Bun.password.verify(
         input.password,
-        user.password,
+        user.passwordHash,
     )
 
     if (!isValid) {

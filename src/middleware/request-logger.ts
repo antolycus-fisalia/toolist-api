@@ -1,6 +1,7 @@
 import { createMiddleware } from 'hono/factory'
 import type { Logger } from 'pino'
 import { logger } from '../lib/logger'
+import { routePath } from 'hono/route'
 
 export function requestLogger(log: Logger = logger) {
   return createMiddleware(async (c, next) => {
@@ -17,7 +18,7 @@ export function requestLogger(log: Logger = logger) {
       requestId,
       method: c.req.method,
       // Route patterns avoid recording query strings and dynamic path values.
-      route: c.req.routePath || '(unmatched)',
+      route: routePath(c) || '(unmatched)',
       status,
       durationMs: Math.round((performance.now() - start) * 100) / 100,
       ...(status >= 500 && c.error ? { err: c.error } : {}),

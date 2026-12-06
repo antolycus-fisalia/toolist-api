@@ -13,8 +13,44 @@ datasource db {
 }
 
 model User {
-  id       String @id @default(uuid()) @db.Uuid
-  username String @unique
-  password String
-  name     String
+  id           String   @id @default(uuid()) @db.Uuid
+  username     String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  taskLists TaskList[]
+}
+
+model TaskList {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id])
+
+  tasks Task[]
+
+  @@index([userId])
+}
+
+model Task {
+  id          String    @id @default(uuid()) @db.Uuid
+  title       String
+  description String    @default("")
+  dueDate     DateTime?
+  dueHour     Int?
+  dueMinute   Int?
+  isPriority  Boolean   @default(false)
+  isDone      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  taskListId String   @db.Uuid
+  taskList   TaskList @relation(fields: [taskListId], references: [id])
+
+  @@index([taskListId, isDone, dueDate])
 }
