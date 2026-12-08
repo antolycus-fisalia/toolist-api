@@ -1,4 +1,3 @@
--- CreateTable
 CREATE TABLE "User" (
     "id" UUID NOT NULL,
     "user" TEXT NOT NULL,
@@ -8,5 +7,4 @@ CREATE TABLE "User" (
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
 CREATE UNIQUE INDEX "User_user_key" ON "User"("user");

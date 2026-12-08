@@ -6,7 +6,6 @@ import type { CreateTaskInput, TaskQuery, UpdateTaskInput } from './task.schema'
 
 function handleWriteError(error: unknown): never {
     if (error instanceof Prisma.PrismaClientKnownRequestError && ['P2025', 'P2018', 'P2003'].includes(error.code)) {
-        // Do not reveal whether a task or a destination list belongs to someone else.
         throw new HTTPException(404, { message: 'Task or task list not found' })
     }
     throw error

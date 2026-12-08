@@ -31,7 +31,6 @@ function validateSchedule(input: ScheduleInput, ctx: z.RefinementCtx) {
     if (hourSet !== minuteSet || (input.dueHour == null) !== (input.dueMinute == null)) {
         ctx.addIssue({ code: 'custom', path: ['dueHour'], message: 'Provide dueHour and dueMinute together, both numbers or both null' })
     }
-    // Requiring the date in a time edit makes PATCH independent of stale state.
     if ((input.dueHour != null || input.dueMinute != null) && !input.dueDate) {
         ctx.addIssue({ code: 'custom', path: ['dueDate'], message: 'Include dueDate when setting a due time' })
     }

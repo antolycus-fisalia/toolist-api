@@ -40,6 +40,11 @@ bun run db:status
 
 ### Existing migration safety
 
+For a populated auth-only database, use the transactional, data-preserving
+upgrade in [docs/legacy-database-upgrade.md](docs/legacy-database-upgrade.md).
+It covers both the `user` to `username` rename and the password/timestamp upgrade.
+Do not run it on a database that already has task tables.
+
 Do not edit migrations that have already been applied. The migration
 `20261201065347_add_task_lists_tasks_and_update_user` is already applied in the
 local database. Its original SQL drops `password` instead of renaming it and

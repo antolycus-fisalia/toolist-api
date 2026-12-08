@@ -22,7 +22,6 @@ export const errorHandler: ErrorHandler = (err, c) => {
   if (err instanceof HTTPException && err.status >= 400 && err.status <= 599) {
     const status = err.status as ErrorStatus
 
-    // The body is rebuilt as JSON; retain HTTP metadata, not old body headers.
     err.getResponse().headers.forEach((value, name) => {
       if (!['content-type', 'content-length', 'content-encoding'].includes(name.toLowerCase())) {
         c.header(name, value)

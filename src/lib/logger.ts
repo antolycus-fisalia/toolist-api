@@ -13,7 +13,6 @@ export function createLogger(destination?: DestinationStream, level = Bun.env.LO
       ],
       censor: '[REDACTED]',
     },
-    // Raw error messages/causes can contain SQL values, credentials or tokens.
     serializers: {
       err: (error: unknown) => error instanceof Error
         ? {

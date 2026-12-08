@@ -8,7 +8,6 @@ function taskData(input: Omit<UpdateTaskInput, 'taskListId'>) {
         ...(dueDate !== undefined ? {
             dueDate: dueDate === null ? null : new Date(`${dueDate}T00:00:00.000Z`),
         } : {}),
-        // Removing a date also removes its time in the same write.
         ...(dueDate === null ? { dueHour: null, dueMinute: null } : {}),
     }
 }
@@ -36,7 +35,6 @@ export function create(input: CreateTaskInput, userId: string) {
         data: {
             ...taskData(fields),
             title: input.title,
-            // Nested connect checks the list owner within the database operation.
             taskList: { connect: { id: taskListId, userId } },
         },
     })

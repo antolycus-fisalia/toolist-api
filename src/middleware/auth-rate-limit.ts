@@ -5,7 +5,6 @@ import { errorResponse } from '../lib/response'
 const windowMs = 15 * 60 * 1000
 const maxEntries = 10_000
 
-// Single-process limiter. Proxy forwarding headers are deliberately not trusted.
 export function authRateLimit(limit: number) {
   const buckets = new Map<string, { count: number; resetAt: number }>()
   let nextCleanup = 0
@@ -25,7 +24,6 @@ export function authRateLimit(limit: number) {
     try {
       address = getConnInfo(c).remote.address ?? 'unknown'
     } catch {
-      // In-process requests have no socket; keep a shared limit instead of bypassing it.
     }
     let bucket = buckets.get(address)
     if (!bucket || bucket.resetAt <= now) {

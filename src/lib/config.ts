@@ -10,7 +10,6 @@ const schema = z.object({
 
 const result = schema.safeParse(process.env)
 if (!result.success) {
-  // Report configuration names only, never their values.
   const fields = [...new Set(result.error.issues.map((issue) => issue.path.join('.')))]
   throw new Error(`Missing or invalid configuration: ${fields.join(', ')}`)
 }

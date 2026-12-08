@@ -31,6 +31,5 @@ export function update(id: string, userId: string, input: UpdateTaskListInput) {
 }
 
 export function remove(id: string, userId: string) {
-    // The database's RESTRICT foreign key prevents deleting a nonempty list.
     return prisma.taskList.delete({ where: { id, userId } });
 }

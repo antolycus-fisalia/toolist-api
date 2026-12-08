@@ -5,7 +5,6 @@ import { routePath } from 'hono/route'
 
 export function requestLogger(log: Logger = logger) {
   return createMiddleware(async (c, next) => {
-    // Generate locally instead of trusting arbitrary client-provided IDs.
     const requestId = crypto.randomUUID()
     const start = performance.now()
     c.header('X-Request-ID', requestId)
@@ -17,7 +16,6 @@ export function requestLogger(log: Logger = logger) {
     const fields = {
       requestId,
       method: c.req.method,
-      // Route patterns avoid recording query strings and dynamic path values.
       route: routePath(c) || '(unmatched)',
       status,
       durationMs: Math.round((performance.now() - start) * 100) / 100,
